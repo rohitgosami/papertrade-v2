@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: papertrade-v2
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DATABASE_URL
+        fromDatabase:
+          name: papertrade-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: STARTING_BALANCE
+        value: "1000000"
+
+databases:
+  - name: papertrade-db
+    plan: basic-256mb
+    databaseName: papertrade
+    user: papertrade
