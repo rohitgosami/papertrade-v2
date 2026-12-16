@@ -1,8 +1,9 @@
+
 services:
   - type: web
     name: papertrade-v2
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
@@ -24,6 +25,6 @@ services:
 
 databases:
   - name: papertrade-db
-    plan: basic-256mb
+    plan: free
     databaseName: papertrade
     user: papertrade
